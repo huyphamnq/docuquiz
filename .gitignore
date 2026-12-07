@@ -1,0 +1,13 @@
+# Thư mục cài đặt và build
+node_modules/
+.next/
+out/
+
+# Biến môi trường bí mật (KHÔNG đẩy lên git)
+.env.local
+.env*.local
+
+# Thư mục triển khai và file tạm TypeScript
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
