@@ -1,0 +1,56 @@
+{
+  "title": "Giáo trình Mạng máy tính cơ bản (Mẫu Eval)",
+  "pages": [
+    {
+      "page": 1,
+      "content": "Giáo trình Mạng máy tính - Khoa CNTT\nChương 1: Kiến trúc phân tầng và mô hình OSI\nMô hình tham chiếu OSI (Open Systems Interconnection) chia hoạt động truyền thông mạng thành 7 tầng độc lập.\nTầng Vật lý (tầng 1) chịu trách nhiệm truyền chuỗi bit thô qua môi trường cáp đồng, cáp quang hoặc sóng vô tuyến.\nTầng Liên kết dữ liệu (tầng 2) đóng gói dữ liệu thành các khung (frame) và kiểm soát lỗi trên liên kết trực tiếp thông qua địa chỉ MAC dài 48 bit.\nTrang 1 / 6"
+    },
+    {
+      "page": 2,
+      "content": "Giáo trình Mạng máy tính - Khoa CNTT\n1.1 Tầng Mạng và địa chỉ IP\nTầng Mạng (tầng 3) thực hiện định tuyến gói tin (packet) giữa các mạng khác nhau dựa trên địa chỉ IP. Chuẩn IPv4 sử dụng địa chỉ dài 32 bit, thường viết dưới dạng 4 số thập phân phân tách bởi dấu chấm.\nTrong khi đó, chuẩn IPv6 được thiết kế để khắc phục tình trạng cạn kiệt địa chỉ bằng không gian địa chỉ dài 128 bit. Bộ định tuyến (router) là thiết bị hoạt động chủ yếu ở tầng 3 để tìm đường đi tối ưu cho gói tin.\nTrang 2 / 6"
+    },
+    {
+      "page": 3,
+      "content": "Giáo trình Mạng máy tính - Khoa CNTT\nMột gói tin IPv4 có phần tiêu đề (header) chuẩn tối thiểu dài 20 byte trước khi tính đến các trường tùy chọn.\nChương 2: Giao thức tầng vận chuyển TCP và UDP\nTầng Vận chuyển (tầng 4) cung cấp kênh truyền thông đầu cuối giữa các tiến trình ứng dụng. Hai giao thức phổ biến nhất ở tầng này là TCP và UDP.\nGiao thức TCP (Transmission Control Protocol) là giao thức hướng kết nối, sử dụng cơ chế bắt tay ba bước (SYN, SYN-ACK, ACK) để thiết lập phiên làm việc tin cậy và đảm bảo gói tin đến đúng thứ tự.\nTrang 3 / 6"
+    },
+    {
+      "page": 4,
+      "content": "Giáo trình Mạng máy tính - Khoa CNTT\nNgược lại, giao thức UDP (User Datagram Protocol) là giao thức không kết nối, có phần header gọn nhẹ chỉ 8 byte, phù hợp cho truyền phát video trực tuyến, âm thanh hoặc DNS nơi tốc độ được ưu tiên hơn độ tin cậy tuyệt đối.\n2.1 Các cổng dịch vụ (Port) phổ biến\nHệ thống số hiệu cổng chạy từ 0 đến 65535. Trong đó các cổng nổi tiếng (well-known ports) nằm từ 0 đến 1023: HTTP dùng cổng 80, HTTPS dùng cổng 443, SSH dùng cổng 22 và DNS dùng cổng 53.\nTrang 4 / 6"
+    },
+    {
+      "page": 5,
+      "content": "Giáo trình Mạng máy tính - Khoa CNTT\nChương 3: Tầng Ứng dụng và bảo mật truyền tải\nGiao thức HTTP hoạt động theo mô hình yêu cầu - phản hồi (request - response) giữa trình khách và máy chủ web, mặc định truyền dữ liệu ở dạng văn bản rõ.\nGiao thức HTTPS bổ sung lớp mã hóa TLS (Transport Layer Security) lên trên TCP nhằm bảo vệ tính bí mật và toàn vẹn của dữ liệu trao đổi, đặc biệt trong các hệ thống thương mại điện tử và ngân hàng trực tuyến.\nTrang 5 / 6"
+    },
+    {
+      "page": 6,
+      "content": "Giáo trình Mạng máy tính - Khoa CNTT\n3.1 Phân giải tên miền DNS\nHệ thống DNS (Domain Name System) dịch tên miền dễ nhớ như example.vn sang địa chỉ IP tương ứng để thiết bị có thể định tuyến gói tin.\nMáy chủ DNS cục bộ thường lưu bộ nhớ đệm (cache) các bản ghi A (IPv4) và AAAA (IPv6) theo thời gian sống TTL (Time To Live) nhằm giảm độ trễ truy vấn lặp lại.\nTrang 6 / 6"
+    }
+  ],
+  "detailCases": [
+    {
+      "question": "Địa chỉ MAC ở tầng Liên kết dữ liệu dài bao nhiêu bit?",
+      "expectedPage": 1
+    },
+    {
+      "question": "Phần header chuẩn tối thiểu của một gói tin IPv4 dài bao nhiêu byte?",
+      "expectedPage": 3
+    },
+    {
+      "question": "Giao thức HTTPS và SSH sử dụng những cổng mặc định nào?",
+      "expectedPage": 4
+    }
+  ],
+  "abstentionCases": [
+    "Thuật toán đồng thuận Raft trong hệ thống phân tán hoạt động như thế nào?",
+    "Giá bán lẻ của bộ định tuyến Wi-Fi 7 trong tài liệu là bao nhiêu tiền?"
+  ],
+  "followUpCase": {
+    "history": [
+      { "role": "user", "content": "Giao thức UDP dùng cho những ứng dụng nào?" },
+      { "role": "assistant", "content": "UDP phù hợp cho truyền phát video trực tuyến, âm thanh hoặc DNS [Trang 4]." }
+    ],
+    "question": "Phần header của nó dài bao nhiêu byte?",
+    "expectedPage": 4
+  },
+  "overviewQuestion": "Tóm tắt các chương và nội dung chính của tài liệu này"
+}
