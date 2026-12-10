@@ -263,7 +263,7 @@ export function ExamRunner({
         {/* Cột chính bên trái (8 cột): Câu hỏi hoặc Kết quả */}
         <div className="min-w-0 lg:col-span-8">
           {!result && currentQuestion ? (
-            <div className="rounded-2xl border border-hairline bg-surface p-5 sm:p-6">
+            <div className="rounded-2xl border border-hairline bg-surface p-4 sm:p-6">
               <div className="mb-5">
                 <div className="mb-2 flex items-center justify-between text-xs font-medium tabular-nums text-ink-secondary">
                   <span>
@@ -331,7 +331,7 @@ export function ExamRunner({
                   type="button"
                   onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
                   disabled={currentIndex === 0}
-                  className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-hairline-strong bg-surface px-4 text-sm font-medium text-ink transition-colors duration-150 hover:bg-subtle disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-hairline-strong bg-surface px-3 text-sm font-medium text-ink transition-colors duration-150 hover:bg-subtle disabled:cursor-not-allowed disabled:opacity-40 sm:px-4"
                 >
                   <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                   <span>Câu trước</span>
@@ -345,7 +345,7 @@ export function ExamRunner({
                         Math.min(questions.length - 1, i + 1)
                       )
                     }
-                    className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg bg-pine px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-accent"
+                    className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg bg-pine px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-accent sm:px-5"
                   >
                     <span>Câu tiếp</span>
                     <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -355,7 +355,7 @@ export function ExamRunner({
                     type="button"
                     onClick={requestSubmit}
                     disabled={submitting}
-                    className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-accent px-5 text-sm font-medium text-white transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-white transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:px-5"
                   >
                     {submitting && (
                       <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} aria-hidden="true" />
@@ -379,22 +379,22 @@ export function ExamRunner({
                   </span>
                 </p>
 
-                <div className="mx-auto mt-5 grid max-w-md grid-cols-3 gap-3 text-left">
-                  <div className="rounded-xl border border-hairline bg-canvas p-3">
+                <div className="mx-auto mt-5 grid max-w-md grid-cols-3 gap-2 text-left sm:gap-3">
+                  <div className="rounded-xl border border-hairline bg-canvas p-2.5 sm:p-3">
                     <p className="text-xs text-ink-muted">Số câu đúng</p>
-                    <p className="mt-1 text-base font-semibold tabular-nums text-ink">
+                    <p className="mt-1 text-sm font-semibold tabular-nums text-ink sm:text-base">
                       {result.correctCount} / {result.total}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-hairline bg-canvas p-3">
+                  <div className="rounded-xl border border-hairline bg-canvas p-2.5 sm:p-3">
                     <p className="text-xs text-ink-muted">Chính xác</p>
-                    <p className="mt-1 text-base font-semibold tabular-nums text-success">
+                    <p className="mt-1 text-sm font-semibold tabular-nums text-success sm:text-base">
                       {accuracyPercent}%
                     </p>
                   </div>
-                  <div className="rounded-xl border border-hairline bg-canvas p-3">
+                  <div className="rounded-xl border border-hairline bg-canvas p-2.5 sm:p-3">
                     <p className="text-xs text-ink-muted">Thời gian</p>
-                    <p className="mt-1 font-mono text-base font-semibold tabular-nums text-ink">
+                    <p className="mt-1 font-mono text-sm font-semibold tabular-nums text-ink sm:text-base">
                       {formatSeconds(elapsedSeconds)}
                     </p>
                   </div>
@@ -584,7 +584,7 @@ export function ExamRunner({
               </h2>
               <nav
                 aria-label="Mục lục câu"
-                className="mt-2.5 grid grid-cols-5 gap-1.5"
+                className="mt-2.5 grid grid-cols-5 gap-1.5 sm:grid-cols-8 lg:grid-cols-5"
               >
                 {questions.map((_, idx) => {
                   const isCurrent = idx === currentIndex;
@@ -662,7 +662,7 @@ export function ExamRunner({
                 </a>
               )}
 
-              <div className="mt-2.5 grid grid-cols-2 gap-2 border-t border-hairline pt-2.5 text-xs">
+              <div className="mt-2.5 grid grid-cols-2 gap-2 border-t border-hairline pt-2.5 text-xs sm:grid-cols-4 lg:grid-cols-2">
                 <a
                   href={`/api/exams/${examId}/export?format=pdf&answers=false`}
                   className="inline-flex h-8 items-center justify-center rounded-lg border border-hairline bg-canvas px-2.5 font-medium text-ink-secondary transition-colors duration-150 hover:bg-subtle hover:text-ink"

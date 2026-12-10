@@ -264,7 +264,7 @@ export function AppShell({
   function renderSidebarBody(mode: "pinned" | "floating" | "mobile") {
     return (
       <div className="flex h-full flex-col justify-between p-3">
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           {/* Logo & nút ghim / ẩn nằm bên trái logo trên Desktop */}
           <div
             className={`flex items-center ${
@@ -410,10 +410,10 @@ export function AppShell({
                                 setAccountMenuOpen(false);
                                 setOpenMenuId(isMenuOpen ? null : doc.id);
                               }}
-                            className={`absolute right-1 inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-ink-muted transition-opacity duration-150 hover:bg-hairline/70 hover:text-ink ${
+                            className={`absolute right-1 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-ink-muted transition-opacity duration-150 hover:bg-hairline/70 hover:text-ink lg:h-6 lg:w-6 ${
                               isMenuOpen
                                 ? "bg-hairline/70 text-ink opacity-100"
-                                : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
+                                : "opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100"
                             }`}
                           >
                             <MoreHorizontal className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -474,7 +474,7 @@ export function AppShell({
                 aria-label="Menu tài khoản"
                 className="animate-menu-pop-up absolute bottom-full left-0 right-0 z-50 mb-2.5 rounded-2xl border border-hairline-strong bg-surface p-2 shadow-[0_16px_40px_rgba(28,25,23,0.14),0_2px_8px_rgba(28,25,23,0.05)]"
               >
-                <div className="flex items-center gap-2.5 rounded-xl border border-hairline bg-canvas px-3 py-2.5">
+                <div className="flex items-center gap-2.5 rounded-lg border border-hairline bg-canvas px-3 py-2.5">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-pine text-sm font-medium text-white">
                     {initial}
                   </span>
@@ -507,7 +507,7 @@ export function AppShell({
                       setAccountMenuOpen(false);
                       setMobileOpen(false);
                     }}
-                    className={`flex h-10 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors duration-150 ${
+                    className={`flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors duration-150 ${
                       pathname === "/profile"
                         ? "bg-subtle text-ink"
                         : "text-ink-secondary hover:bg-subtle hover:text-ink"
@@ -524,7 +524,7 @@ export function AppShell({
                       setAccountMenuOpen(false);
                       setMobileOpen(false);
                     }}
-                    className="flex h-10 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium text-ink-secondary transition-colors duration-150 hover:bg-subtle hover:text-ink"
+                    className="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-ink-secondary transition-colors duration-150 hover:bg-subtle hover:text-ink"
                   >
                     <Settings className="h-4 w-4 shrink-0 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
                     <span>Cài đặt</span>
@@ -538,7 +538,7 @@ export function AppShell({
                       setMobileOpen(false);
                       setHelpOpen(true);
                     }}
-                    className="flex h-10 w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-left text-sm font-medium text-ink-secondary transition-colors duration-150 hover:bg-subtle hover:text-ink"
+                    className="flex h-10 w-full cursor-pointer items-center gap-3 rounded-lg px-3 text-left text-sm font-medium text-ink-secondary transition-colors duration-150 hover:bg-subtle hover:text-ink"
                   >
                     <CircleHelp className="h-4 w-4 shrink-0 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
                     <span>Trợ giúp &amp; Hướng dẫn</span>
@@ -554,7 +554,7 @@ export function AppShell({
                     setAccountMenuOpen(false);
                     void handleLogout();
                   }}
-                  className="flex h-10 w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-left text-sm font-medium text-danger transition-colors duration-150 hover:bg-danger-soft"
+                  className="flex h-10 w-full cursor-pointer items-center gap-3 rounded-lg px-3 text-left text-sm font-medium text-danger transition-colors duration-150 hover:bg-danger-soft"
                 >
                   <LogOut className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                   <span>Đăng xuất</span>
@@ -610,7 +610,7 @@ export function AppShell({
 
   return (
     <div
-      className="min-h-screen bg-canvas lg:flex"
+      className="min-h-dvh bg-canvas lg:flex"
       style={
         {
           "--sidebar-peek-offset": collapsed ? "44px" : "0px",
@@ -624,16 +624,9 @@ export function AppShell({
         </aside>
       )}
 
-      {/* Khi thu gọn hoàn toàn: chỉ hiện nút mở ở góc trái trên và vùng mép trái để hover xem nhanh */}
+      {/* Khi thu gọn hoàn toàn: chỉ hiện nút mở ở góc trái trên, di chuột vào icon để xem nhanh */}
       {collapsed && (
         <>
-          <div
-            aria-hidden="true"
-            onMouseEnter={openHoverSidebar}
-            onMouseLeave={scheduleCloseSidebar}
-            className="fixed bottom-0 left-0 top-0 z-30 hidden w-2.5 lg:block"
-          />
-
           <button
             type="button"
             onMouseEnter={openHoverSidebar}

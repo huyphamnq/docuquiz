@@ -218,49 +218,31 @@ export function ProfilePanel({
   ];
 
   return (
-    <div className="space-y-6">
-      {/* Đầu trang hồ sơ + Thanh chuyển tab */}
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-hairline bg-surface p-5 sm:p-6">
-        <div className="flex min-w-0 items-center gap-4">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-pine font-serif text-xl font-medium text-white">
-            {initial}
-          </div>
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="truncate font-serif text-2xl font-medium tracking-tight text-ink">
-                {displayName}
-              </h1>
-              <span
-                className={`rounded-md border px-2 py-0.5 text-xs font-medium ${
-                  plan === "paid"
-                    ? "border-accent/25 bg-accent-soft text-accent"
-                    : "border-hairline bg-subtle text-ink-secondary"
-                }`}
-              >
-                {plan === "paid" ? "Gói Trả phí" : "Gói Miễn phí"}
-              </span>
-            </div>
-            <p className="mt-1 truncate text-sm text-ink-secondary">{email}</p>
-            {createdAt && (
-              <p className="mt-0.5 text-xs text-ink-muted">
-                Tham gia từ{" "}
-                {new Date(createdAt).toLocaleDateString("vi-VN")}
-              </p>
-            )}
-          </div>
+    <div className="space-y-5">
+      {/* Tiêu đề trang đồng bộ với Thư viện & thanh chuyển tab */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="font-serif text-2xl font-medium tracking-tight text-ink sm:text-3xl">
+            {activeTab === "account" ? "Tài khoản" : "Cài đặt"}
+          </h1>
+          <p className="mt-1 text-xs text-ink-secondary">
+            {activeTab === "account"
+              ? "Thông tin cá nhân, thống kê học tập và lịch sử làm bài"
+              : "Tùy chọn đọc tài liệu, làm bài thi và bảo mật tài khoản"}
+          </p>
         </div>
 
         <div
           role="tablist"
           aria-label="Mục hồ sơ cá nhân"
-          className="inline-flex gap-1 rounded-xl border border-hairline bg-subtle p-1 text-xs"
+          className="grid w-full grid-cols-2 gap-1 rounded-lg border border-hairline bg-subtle p-1 text-xs sm:inline-flex sm:w-auto"
         >
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === "account"}
             onClick={() => switchTab("account")}
-            className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3.5 font-medium transition-colors duration-150 ${
+            className={`inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-md px-3.5 font-medium transition-colors duration-150 ${
               activeTab === "account"
                 ? "bg-surface text-ink shadow-[0_1px_2px_rgba(28,25,23,0.06)]"
                 : "text-ink-secondary hover:text-ink"
@@ -274,7 +256,7 @@ export function ProfilePanel({
             role="tab"
             aria-selected={activeTab === "settings"}
             onClick={() => switchTab("settings")}
-            className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3.5 font-medium transition-colors duration-150 ${
+            className={`inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-md px-3.5 font-medium transition-colors duration-150 ${
               activeTab === "settings"
                 ? "bg-surface text-ink shadow-[0_1px_2px_rgba(28,25,23,0.06)]"
                 : "text-ink-secondary hover:text-ink"
@@ -284,19 +266,53 @@ export function ProfilePanel({
             <span>Cài đặt</span>
           </button>
         </div>
-      </section>
+      </div>
 
       {activeTab === "account" ? (
         <>
+          {/* Thẻ tóm tắt danh tính tài khoản */}
+          <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-hairline bg-surface p-4 sm:p-5">
+            <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-pine font-serif text-lg font-medium text-white sm:h-14 sm:w-14 sm:text-xl">
+                {initial}
+              </div>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="truncate font-serif text-lg font-medium tracking-tight text-ink sm:text-xl">
+                    {displayName}
+                  </h2>
+                  <span
+                    className={`rounded-md border px-2 py-0.5 text-xs font-medium ${
+                      plan === "paid"
+                        ? "border-accent/25 bg-accent-soft text-accent"
+                        : "border-hairline bg-subtle text-ink-secondary"
+                    }`}
+                  >
+                    {plan === "paid" ? "Gói Trả phí" : "Gói Miễn phí"}
+                  </span>
+                </div>
+                <p className="mt-0.5 truncate text-xs text-ink-secondary sm:text-sm">
+                  {email}
+                </p>
+                {createdAt && (
+                  <p className="mt-0.5 text-xs text-ink-muted">
+                    Tham gia từ{" "}
+                    {new Date(createdAt).toLocaleDateString("vi-VN")}
+                  </p>
+                )}
+              </div>
+            </div>
+          </section>
+
           {/* 4 thẻ thống kê học tập */}
-          <section aria-label="Thống kê học tập" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <section aria-label="Thống kê học tập" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {statCards.map((item) => (
               <div
                 key={item.label}
                 className="rounded-xl border border-hairline bg-surface p-4"
               >
                 <p className="text-xs text-ink-muted">{item.label}</p>
-                <p className="mt-1.5 font-serif text-2xl font-medium tabular-nums text-ink">
+                <p className="mt-1.5 font-serif text-xl font-medium tabular-nums text-ink sm:text-2xl">
                   {item.value}
                 </p>
               </div>
@@ -346,7 +362,7 @@ export function ProfilePanel({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Ví dụ: Nguyễn Minh Anh"
-                      className="mt-1.5 h-10 w-full rounded-lg border border-hairline-strong bg-canvas px-3 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface focus:outline-none"
+                      className="mt-1.5 h-10 w-full rounded-lg border border-hairline-strong bg-surface px-3 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
                     />
                   </div>
 
@@ -374,7 +390,7 @@ export function ProfilePanel({
                     <button
                       type="submit"
                       disabled={savingName}
-                      className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-white transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+                      className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-white transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                     >
                       {savingName && (
                         <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} aria-hidden="true" />
@@ -552,7 +568,7 @@ export function ProfilePanel({
                     autoComplete="current-password"
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
-                    className="mt-1.5 h-10 w-full rounded-lg border border-hairline-strong bg-canvas px-3 text-sm text-ink focus:border-accent focus:bg-surface focus:outline-none"
+                    className="mt-1.5 h-10 w-full rounded-lg border border-hairline-strong bg-surface px-3 text-sm text-ink focus:border-accent focus:outline-none"
                   />
                 </div>
 
@@ -570,7 +586,7 @@ export function ProfilePanel({
                       autoComplete="new-password"
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
-                      className="mt-1.5 h-10 w-full rounded-lg border border-hairline-strong bg-canvas px-3 text-sm text-ink focus:border-accent focus:bg-surface focus:outline-none"
+                      className="mt-1.5 h-10 w-full rounded-lg border border-hairline-strong bg-surface px-3 text-sm text-ink focus:border-accent focus:outline-none"
                     />
                   </div>
                   <div>
@@ -586,7 +602,7 @@ export function ProfilePanel({
                       autoComplete="new-password"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      className="mt-1.5 h-10 w-full rounded-lg border border-hairline-strong bg-canvas px-3 text-sm text-ink focus:border-accent focus:bg-surface focus:outline-none"
+                      className="mt-1.5 h-10 w-full rounded-lg border border-hairline-strong bg-surface px-3 text-sm text-ink focus:border-accent focus:outline-none"
                     />
                   </div>
                 </div>
@@ -615,7 +631,7 @@ export function ProfilePanel({
                   <button
                     type="submit"
                     disabled={savingPassword}
-                    className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-pine px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-white transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                   >
                     {savingPassword && (
                       <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} aria-hidden="true" />

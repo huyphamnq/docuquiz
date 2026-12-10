@@ -70,7 +70,7 @@ export default async function ProfilePage(props: {
   );
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-5 sm:px-6 sm:py-6 lg:px-10">
+    <main className="mx-auto max-w-[1440px] px-4 py-4 sm:px-6 sm:py-5 lg:px-14">
       <ProfilePanel
         email={user.email}
         initialFullName={user.fullName}

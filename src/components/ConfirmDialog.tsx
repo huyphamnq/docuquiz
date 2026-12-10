@@ -73,7 +73,7 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descId}
-        className="w-full max-w-md rounded-2xl border border-hairline bg-surface p-5 shadow-[0_16px_48px_rgba(28,25,23,0.16)] sm:p-6"
+        className="max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-hairline bg-surface p-5 shadow-[0_16px_48px_rgba(28,25,23,0.16)] sm:p-6"
       >
         <div className="flex items-start gap-3.5">
           <div

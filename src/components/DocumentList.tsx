@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { LIMITS } from "@/config/limits";
+import { validatePdfUpload } from "@/lib/pdf/validate";
+import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 
 export interface DocumentItem {
   id: string;
@@ -55,20 +57,75 @@ export function DocumentList({ initialDocuments }: DocumentListProps) {
 
   async function uploadFile(file: File) {
     setError(null);
+
+    const validation = validatePdfUpload({
+      name: file.name,
+      type: file.type,
+      size: file.size,
+    });
+    if (!validation.ok) {
+      setError(validation.error);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+      return;
+    }
+
     setUploading(true);
 
     try {
-      const formData = new FormData();
-      formData.append("file", file);
+      const urlRes = await fetch("/api/documents/upload-url", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: file.name,
+          type: file.type,
+          size: file.size,
+        }),
+      });
+      const urlJson = await urlRes.json().catch(() => null);
+
+      if (
+        !urlRes.ok ||
+        !urlJson?.docId ||
+        !urlJson?.storagePath ||
+        !urlJson?.token
+      ) {
+        setError(urlJson?.error || "Không thể khởi tạo phiên tải tài liệu.");
+        return;
+      }
+
+      // Tải trực tiếp lên Supabase Storage để không bị giới hạn 4.5 MB của Vercel Serverless
+      const supabase = createBrowserSupabaseClient();
+      const { error: storageError } = await supabase.storage
+        .from("pdfs")
+        .uploadToSignedUrl(urlJson.storagePath, urlJson.token, file, {
+          contentType: "application/pdf",
+        });
+
+      if (storageError) {
+        setError("Không thể tải file PDF lên hệ thống lưu trữ.");
+        return;
+      }
 
       const res = await fetch("/api/documents", {
         method: "POST",
-        body: formData,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          docId: urlJson.docId,
+          title: file.name,
+          storagePath: urlJson.storagePath,
+        }),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => null);
 
-      if (!res.ok) {
-        setError(json.error || "Tải lên thất bại.");
+      if (!res.ok || !json?.document) {
+        setError(
+          json?.error ||
+            (res.status === 413
+              ? "File quá lớn so với giới hạn máy chủ."
+              : "Tải lên thất bại.")
+        );
         return;
       }
 

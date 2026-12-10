@@ -284,7 +284,7 @@ export default function PdfViewer({
       </div>
 
       {/* Bàn đọc PDF màu giấy ấm dịu mắt */}
-      <div ref={scrollContainerRef} className="flex-1 overflow-auto bg-desk p-4">
+      <div ref={scrollContainerRef} className="flex-1 overflow-auto bg-desk p-2.5 sm:p-4">
         {loadError ? (
           <div className="rounded-xl border border-danger/25 bg-danger-soft p-4 text-sm text-danger">
             {loadError}

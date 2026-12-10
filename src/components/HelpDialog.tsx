@@ -53,7 +53,7 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-hairline bg-surface p-5 shadow-[0_16px_48px_rgba(28,25,23,0.16)] sm:p-6"
+        className="max-h-[85dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-hairline bg-surface p-5 shadow-[0_16px_48px_rgba(28,25,23,0.16)] sm:p-6"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -129,7 +129,7 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
             <h3 className="text-sm font-medium text-ink">
               Giới hạn gói miễn phí
             </h3>
-            <dl className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
+            <dl className="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-2 text-xs sm:grid-cols-2">
               <div>
                 <dt className="text-ink-muted">Dung lượng mỗi file</dt>
                 <dd className="font-medium tabular-nums text-ink">

@@ -174,7 +174,7 @@ export function DocumentWorkspace({
   }
 
   return (
-    <div className="flex h-[calc(100vh-56px)] flex-col px-3 py-2.5 sm:px-4 sm:py-3 lg:h-screen">
+    <div className="flex h-[calc(100dvh-56px)] flex-col px-3 py-2.5 sm:px-4 sm:py-3 lg:h-dvh">
       {/* Thanh tiêu đề tài liệu và tab chuyển (Mobile) */}
       <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 lg:pl-[var(--sidebar-peek-offset,0px)]">
         <div className="flex min-w-0 items-center gap-2">
@@ -194,11 +194,11 @@ export function DocumentWorkspace({
           </span>
         </div>
 
-        {/* Thanh chuyển tab trên điện thoại */}
+        {/* Thanh chuyển tab trên điện thoại & máy tính bảng */}
         <div
           role="tablist"
           aria-label="Chuyển vùng làm việc"
-          className="flex gap-1 rounded-lg border border-hairline bg-subtle p-1 text-xs lg:hidden"
+          className="grid w-full grid-cols-3 gap-1 rounded-lg border border-hairline bg-subtle p-1 text-xs sm:inline-flex sm:w-auto lg:hidden"
         >
           <button
             type="button"
